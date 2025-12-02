@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bootstrap Position Static</title>
+
+  <!-- Bootstrap CDN -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <style>
+    .box {
+      width: 150px;
+      height: 100px;
+      background: lightblue;
+      border: 2px solid black;
+      margin: 10px;
+    }
+
+     .parent {
+      width: 300px;
+      height: 200px;
+      background: lightyellow;
+      border: 3px solid orange;
+      margin: 20px;
+      position: relative; /* IMPORTANT */
+    }
+
+    .child {
+      width: 120px;
+      height: 80px;
+      background: lightcoral;
+      border: 2px solid red;
+    }
+        .fixed-box {
+      width: 200px;
+      padding: 10px;
+      background: lightcoral;
+      border: 2px solid black;
+    }
+
+    .content {
+      height: 1500px;
+      padding-top: 20px;
+    }
+
+        .sticky-box {
+      width: 100%;
+      background: lightgreen;
+      padding: 15px;
+      font-size: 20px;
+      border: 2px solid green;
+    }
+
+    .big-content {
+      height: 2000px;
+      background: #eee;
+    }
+
+  </style>
+</head>
+
+<body class="p-4">
+
+    <h2>Bootstrap <code>position-static</code> Example</h2>
+    
+        <div class="box position-static">
+    
+            <h1>hii bhrnchoao</h1>
+    
+        </div>
+
+    <!-- This is position-static (default) -->
+    <div class="box position-static">
+        position-static<br>
+        (default position)
+    </div>
+
+    <!-- Normal div without any position -->
+    <div class="box">
+        Normal div<br>(same as position-static)
+    </div>
+
+    <!-- Trying to move static element -->
+    <div class="box position-static ">
+        static + top-0 + start-50<br>
+        (BUT will NOT move)
+    </div>
+
+
+    <h2><code>position-relative</code> Example</h2>
+
+  <!-- Normal box (no movement) -->
+  <div class="box">
+    Normal Box<br>(no movement)
+  </div>
+
+  <!-- Box with relative and movement -->
+  <div class="box position-relative" style="top:50px; left:40px;">
+    position-relative<br>
+    Moved → top:20px, left:40px
+  </div>
+
+  <!-- Another relative with Bootstrap classes -->
+  <div class="box position-relative top-50 start-50">
+    position-relative<br>
+    Using Bootstrap classes → top-50, start-50
+  </div>
+
+
+
+
+    <h2><code>position-absolute</code> Example</h2>
+
+  <!-- Parent -->
+  <div class="parent">
+    <p>Parent (position-relative)</p>
+
+    <!-- Child absolute -->
+    <div class="child position-absolute top-90 end-20">
+      Child Absolute<br>
+      top-0 end-0
+    </div>
+  </div>
+
+
+
+
+    <!-- FIXED BOX -->
+  <div class="fixed-box position-fixed top-0 end-0">
+    I am FIXED<br>
+    (top-right corner)
+  </div>
+
+  <div class="content">
+    Scroll down ↓↓↓<br>
+    You will still see the red box in the same spot.
+  </div>
+
+
+    <!-- STICKY HEADER -->
+  <div class="sticky-box position-sticky top-0">
+    I am STICKY<br>
+    (I stick when you scroll)
+  </div>
+
+  <div class="big-content">
+    Scroll ↓↓↓ <br>
+    When the green box touches the top → it will stick.
+  </div>
+
+
+</body>
+</html>
